@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema UIPE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link rel="stylesheet" href="css/style-expedientes.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/inactividad.css" />
+  <link rel="stylesheet" href="css/modal_perfil.css" />
+
+  <style>
+    /* Modal PDF básico */
+    #modalPDF {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #modalPDF.oculto {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedores dinámicos -->
+  <div id="contenedorEncabezado"></div>
+  <div id="contenedorMenu" style="margin-top: 20px;"></div>
+
+  <!-- Sección Expedientes -->
+  <section id="seccionExpedientes" style="display:none;">
+    <h2>Lista de Expedientes</h2>
+    <input type="text" id="inputBusqueda" placeholder="Buscar expediente..." />
+
+    <div id="filtrosDirecciones">
+      <button class="btnDireccion" data-id="1">Jurídico</button>
+      <button class="btnDireccion" data-id="2">TI</button>
+      <button class="btnDireccion" data-id="3">Análisis</button>
+      <button class="btnDireccion" data-id="4">Administrativa</button>
+      <button class="btnDireccion" data-id="5">Transparencia</button>
+      <button class="btnDireccion" data-id="6">Archivo</button>
+    </div>
+
+    <div id="mensajeCargado"></div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre del expediente</th>
+            <th>Código de clasificación</th>
+            <th>Serie y subserie</th>
+            <th>Ciclo de vida</th>
+            <th>Responsable directo</th>
+            <th>Resumen</th>
+            <th>Tipo de acceso</th>
+            <th>Plazo restante</th>
+            <th>Ver expediente</th>
+          </tr>
+        </thead>
+        <tbody id="tablaExpedientesBody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-controls">
+      <button id="btnPagAnterior">← Página anterior</button>
+      <button id="btnPagSiguiente">Página siguiente →</button>
+    </div>
+  </section>
+
+  <!-- Sección Historial -->
+  <section id="seccionHistorial" style="display:none;">
+    <h2>Historial de Expedientes</h2>
+  </section>
+
+  <!-- Modal PDF para visualizar expedientes -->
+<div id="modalPDF" class="oculto">
+  <div id="modalContenido">
+    <iframe id="iframePDF" src=""></iframe>
+    <div id="marcaAgua"></div>
+    <div id="overlayBloqueo"></div>
+  </div>
+</div>
+<div id="notificacion">
+  <span class="icono">🔔</span>
+  <span id="mensajeNotificacion"></span>
+</div>
+
+
+  <!-- Modal inactividad -->
+  <div id="contenedor-modal-inactividad"></div>
+
+ <script>
+  async function cargarEncabezadoYModales() {
+    try {
+      // Header
+      const headerResp = await fetch('header.html');
+      const headerHTML = await headerResp.text();
+      document.getElementById('contenedorEncabezado').innerHTML = headerHTML;
+
+      // Menú
+      const menuResp = await fetch('menu.html');
+      const menuHTML = await menuResp.text();
+      document.getElementById('contenedorMenu').innerHTML = menuHTML;
+
+      // Modal perfil
+      const modalPerfilResp = await fetch('modal_perfil.html');
+      const modalPerfilHTML = await modalPerfilResp.text();
+      document.body.insertAdjacentHTML('beforeend', modalPerfilHTML);
+
+      // Modal inactividad (si no existe ya)
+      if (!document.getElementById('modalInactividad')) {
+        const modalInacResp = await fetch('modal_inactividad.html');
+        const modalInacHTML = await modalInacResp.text();
+        document.body.insertAdjacentHTML('beforeend', modalInacHTML);
+      }
+
+      // Script de inactividad (si no ha sido cargado)
+      if (!document.querySelector('script[src="js/inactividad.js"]')) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'js/inactividad.js';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+
+    } catch (err) {
+      console.error('Error cargando encabezado y modales:', err);
+    }
+  }
+
+  // Mostrar solo una sección
+  function mostrarSeccion(id) {
+    document.querySelectorAll('section').forEach(sec => {
+      sec.style.display = 'none';
+    });
+    const seccion = document.getElementById(id);
+    if (seccion) {
+      seccion.style.display = 'block';
+    } else {
+      console.warn(`No existe la sección con id "${id}"`);
+    }
+  }
+
+  // Cerrar modal PDF
+  function cerrarModalPDF() {
+    const modal = document.getElementById('modalPDF');
+    const iframe = document.getElementById('iframePDF');
+    const marca = document.getElementById('marcaAgua');
+    iframe.src = '';
+    marca.innerHTML = '';
+    modal.classList.add('oculto');
+  }
+
+  // Mostrar modal PDF
+  function mostrarModalPDF(urlPDF) {
+    const modal = document.getElementById('modalPDF');
+    const iframe = document.getElementById('iframePDF');
+    iframe.src = urlPDF + "#toolbar=0&navpanes=0&scrollbar=0";
+    modal.classList.remove('oculto');
+    modal.querySelector('div[tabindex="0"]').focus();
+  }
+
+  // Bloqueo clic derecho en modal PDF
+  document.addEventListener('DOMContentLoaded', () => {
+    const modalPDF = document.getElementById("modalPDF");
+    if (modalPDF) {
+      modalPDF.addEventListener("contextmenu", (e) => {
+        if (!modalPDF.classList.contains('oculto')) {
+          e.preventDefault();
+          alert("El clic derecho está deshabilitado en este documento.");
+        }
+      });
+    }
+  });
+
+  // Inicialización principal
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarEncabezadoYModales()
+      .then(() => {
+        mostrarSeccion('seccionExpedientes');
+        // Aquí puedes llamar funciones adicionales si deseas
+      })
+      .catch(err => {
+        console.error('Error cargando encabezado y modales:', err);
+      });
+  });
+
+  // Exporta funciones para uso global
+  window.cerrarModalPDF = cerrarModalPDF;
+  window.mostrarModalPDF = mostrarModalPDF;
+
+  // Opcional: Para poder probar desde consola
+  window.abrirModalInactividad = function () {
+    const modal = document.getElementById('modalInactividad');
+    if (modal) modal.style.display = 'block';
+  };
+</script>
+
+
+  <!-- Scripts JS -->
+  <script src="js/menu.js"></script>
+  <script src="js/verificar_acceso.js"></script>
+  <script src="js/listaexpediente.js"></script>
+  <script src="js/encabezado.js"></script>
+
+</body>
+</html>

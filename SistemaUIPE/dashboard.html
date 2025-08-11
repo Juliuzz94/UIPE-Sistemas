@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Sistema UIPE</title>
+  <script src="js/proteger_inspeccion.js"></script>
+   <link rel="stylesheet" href="css/header.css" />
+   <link rel="stylesheet" href="css/menu.css" />
+   <link rel="stylesheet" href="css/dashboard.css" />
+   <link rel="stylesheet" href="css/inactividad.css" />
+   <link rel="stylesheet" href="css/modal_perfil.css" />
+
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <div id="contenedorEncabezado"></div>
+  <div id="contenedorMenu" style="margin-top: 20px;"></div>
+
+  <h2>Dashboard del Sistema</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Total de Expedientes</h3>
+      <p id="totalExpedientes">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Usuarios Registrados</h3>
+      <p id="totalUsuarios">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Expedientes por Dirección</h3>
+      <label for="yearSelect" style="font-weight:bold;">Año:</label>
+      <select id="yearSelect" style="margin-bottom: 10px; padding: 4px 8px;"></select>
+      <canvas id="chartPreview" width="250" height="150" style="cursor:pointer;"></canvas>
+      <button id="btnAbrirGrafica" style="margin-top:10px; padding:6px 12px; cursor:pointer;">Ver gráfica grande</button>
+    </div>
+  </div>
+
+  <!-- Modal de gráfica grande -->
+  <div id="modalGrafica" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background:rgba(0,0,0,0.5); z-index:1001; justify-content:center; align-items:center;">
+    <div style="background:white; border-radius:10px; padding:20px; max-width:700px; width:90%; position:relative;">
+      <button id="btnCerrarGrafica" style="position:absolute; top:10px; right:10px; font-size:18px; cursor:pointer;">✖</button>
+      <h3>Expedientes por Dirección</h3>
+      <canvas id="chartLarge" width="600" height="400"></canvas>
+    </div>
+  </div>
+
+   <!-- Modal inactividad -->
+<div id="contenedor-modal-inactividad"></div>
+
+ <!--Alertas de Teclas BB-->
+  <div id="toastAlert"></div>
+
+
+  <!-- Carga encabezado y scripts -->
+ <script src="js/encabezado.js"></script>
+<!-- Encabezado y modales (si ya incluye lógicas internas) -->
+<script>
+  cargarEncabezadoYModales(); // Asumimos que esta función está definida previamente
+</script>
+
+<!-- Cargar Modal de Inactividad y su JS -->
+<script>
+  async function cargarModalInactividad() {
+    try {
+      const contenedor = document.getElementById('contenedor-modal-inactividad');
+      if (!contenedor) {
+        console.warn('No se encontró el contenedor del modal de inactividad.');
+        return;
+      }
+
+      const respuesta = await fetch('modal_inactividad.html');
+      const html = await respuesta.text();
+      contenedor.innerHTML = html;
+
+      // Esperamos un ciclo de renderizado para asegurar que el HTML se insertó
+      setTimeout(() => {
+        const script = document.createElement('script');
+        script.src = 'js/inactividad.js';
+        script.defer = true;
+        document.body.appendChild(script);
+      }, 0);
+    } catch (error) {
+      console.error('Error cargando modal de inactividad:', error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarModalInactividad();
+  });
+</script>
+
+<!-- Cargar Menú y su JS -->
+<script>
+  async function cargarMenu() {
+    try {
+      const respuesta = await fetch('menu.html');
+      const html = await respuesta.text();
+      document.getElementById('contenedorMenu').innerHTML = html;
+
+      const scriptMenu = document.createElement('script');
+      scriptMenu.src = 'js/menu.js';
+      scriptMenu.defer = true;
+      document.body.appendChild(scriptMenu);
+    } catch (error) {
+      console.error('Error cargando menú:', error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarMenu();
+  });
+</script>
+
+  <script src="js/menu.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/dashboard.js"></script>
+  
+  <script>
+  console.log("CSS cargado y listo.");
+</script>
+
+</body>
+</html>

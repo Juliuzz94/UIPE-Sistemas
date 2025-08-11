@@ -1,0 +1,128 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Historial de Actividades - Sistema UIPE</title>
+  <script src="js/proteger_inspeccion.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/historial.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/modal_perfil.css" />
+  <link rel="stylesheet" href="css/inactividad.css" />
+</head>
+<body>
+  <!-- Encabezado dinámico -->
+  <div id="contenedorEncabezado"></div>
+
+  <!-- Navegación -->
+  <div id="contenedorMenu" style="margin-top: 20px;"></div>
+
+  <h1>Historial de Actividades del Sistema</h1>
+
+  <!-- Filtros -->
+  <section class="filtros">
+    <label for="filtroUsuario">Filtrar por usuario:</label>
+    <select id="filtroUsuario">
+      <option value="">Todos</option>
+    </select>
+
+    <label for="filtroFecha" style="margin-left: 20px;">Filtrar por fecha:</label>
+    <input type="date" id="filtroFecha">
+
+    <button id="filtrarHistorial" style="margin-left: 20px;">Aplicar filtros</button>
+   <button id="verTodoHistorial" style="margin-left: 10px;">
+  Ver todo el historial
+</button>
+
+  </section>
+
+  <!-- Contenedor historial -->
+  <main class="chat-container" id="contenedorHistorial">
+    <!-- Mensajes tipo chat se insertan aquí -->
+  </main>
+
+  <!-- Template para mensaje -->
+  <template id="mensajeTemplate">
+    <div class="mensaje">
+      <strong class="nombre-usuario"></strong> – <span class="tipo-accion"></span>
+      <div class="contenido"></div>
+      <div class="fecha" style="font-size: 0.9em; color: #666;"></div>
+    </div>
+  </template>
+
+  <!-- Modal inactividad -->
+  <div id="contenedor-modal-inactividad"></div>
+
+  <!--Alertas de teclas-->
+  <div id="toastAlert"></div>
+
+ <!-- Scripts para modales, menú y encabezado -->
+<script>
+  async function cargarModalInactividad() {
+    try {
+      const contenedor = document.getElementById('contenedor-modal-inactividad');
+      if (!contenedor) {
+        console.warn('No se encontró el contenedor del modal de inactividad.');
+        return;
+      }
+
+      const res = await fetch('modal_inactividad.html');
+      const html = await res.text();
+      contenedor.innerHTML = html;
+
+      const script = document.createElement('script');
+      script.src = 'js/inactividad.js';
+      script.defer = true;
+      document.body.appendChild(script);
+    } catch (error) {
+      console.error('Error al cargar el modal de inactividad:', error);
+    }
+  }
+
+  async function cargarMenu() {
+    try {
+      const contenedor = document.getElementById('contenedorMenu');
+      if (!contenedor) {
+        console.warn('No se encontró el contenedor del menú.');
+        return;
+      }
+
+      const res = await fetch('menu.html');
+      const html = await res.text();
+      contenedor.innerHTML = html;
+
+      const script = document.createElement('script');
+      script.src = 'js/menu.js';
+      script.defer = true;
+      document.body.appendChild(script);
+    } catch (error) {
+      console.error('Error al cargar el menú:', error);
+    }
+  }
+
+  async function inicializarComponentesUI() {
+    await cargarModalInactividad();
+    await cargarMenu();
+
+    // Cargar encabezado y modales si existe la función global
+    if (typeof cargarEncabezadoYModales === 'function') {
+      try {
+        await cargarEncabezadoYModales();
+      } catch (err) {
+        console.error('Error al cargar encabezado y modales:', err);
+      }
+    } else {
+      console.warn('Función cargarEncabezadoYModales no definida.');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', inicializarComponentesUI);
+</script>
+
+
+  <script src="js/menu.js"></script>
+  <script src="js/historial.js"></script>
+  <script src="js/encabezado.js"></script>
+</body>
+</html>

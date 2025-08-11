@@ -1,0 +1,24 @@
+Array
+(
+    [nombre_expediente] => Billions Trade Club
+    [numero_expediente] => 01
+    [indice_entrega] => Se entrega en fisíco
+    [codigo_clasificacion] => Archi01
+    [serie_subserie] => pendiente
+    [ciclo_vida] => Array
+        (
+            [0] => Histórico
+        )
+
+    [direccion_id] => 3
+    [responsable_directo] => Julio Cesar Espinosa Ramos
+    [fecha_cierre] => 2025-07-16
+    [plazo_conservacion] => 5 años
+    [resumen] => PENDIENTE
+    [numero_fojas] => 10
+    [ubicacion_fisica] => 01
+    [tipo_acceso] => Público
+    [disposicion_final] => Conservar
+    [fecha_disposicion] => 2025-07-24
+    [tomo] => 1
+)

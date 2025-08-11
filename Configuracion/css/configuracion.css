@@ -1,0 +1,145 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  padding: 0;
+}
+
+.config-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menú lateral */
+.menu-lateral {
+  width: 220px;
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+}
+
+.menu-lateral h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.menu-lateral ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-lateral li {
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.menu-lateral li:hover,
+.menu-lateral li.active {
+  background: #34495e;
+}
+
+/* Contenido */
+.contenido {
+  flex: 1;
+  padding: 20px;
+  background: white;
+  overflow-y: auto;
+}
+
+h2, h3 {
+  margin-bottom: 15px;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+table th {
+  background: #2c3e50;
+  color: white;
+}
+
+table tr:hover {
+  background: #f1f1f1;
+}
+
+/* Botones */
+button {
+  background: #3498db;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+/* Formulario sistemas */
+.form-sistema {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.form-sistema input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-sistema button {
+  flex: none;
+}
+
+/* Selector de iconos */
+#iconosSelector {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+/* Iconos individuales */
+.icono-opcion {
+  cursor: pointer;
+  font-size: 28px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  user-select: none;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  border: 2px solid transparent;
+  display: inline-block;
+  margin: 4px 6px;
+}
+
+.icono-opcion:hover {
+  background-color: #e0f0ff;
+  transform: scale(1.15);
+}
+
+.icono-opcion.selected {
+  border-color: #3498db !important;
+  background-color: #d6eaff;
+}

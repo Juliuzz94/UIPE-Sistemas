@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema UIPE - Inicio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="js/proteger_inspeccion.js"></script>
+  <link rel="stylesheet" href="css/style-index.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/inactividad.css" />
+  <link rel="stylesheet" href="css/modal_perfil.css" />
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <div id="contenedorEncabezado"></div>
+  <!-- Menú principal -->
+  <div id="contenedorMenu" style="margin-top: 20px;"></div>
+  <hr>
+
+  <!-- Secciones -->
+  <div id="seccionUsuarios" style="display: none;">
+    <h2>Registro de Usuario</h2>
+    <form id="formUsuario">
+      <input type="text" name="nombre" placeholder="Nombre" required><br>
+      <input type="text" name="apellidos" placeholder="Apellidos" required><br>
+      <input type="text" name="curp" placeholder="CURP" maxlength="18" required><br>
+      <input type="text" name="rfc" placeholder="RFC" maxlength="13" required><br>
+      <input type="text" name="num_empleado" placeholder="Número de empleado" required><br>
+      <input type="password" name="contrasena" id="contrasena" placeholder="Contraseña" required><br>
+      <input type="password" id="confirmar_contrasena" placeholder="Confirmar contraseña" required><br>
+      <label>
+        <input type="checkbox" id="togglePassword"> Mostrar contraseñas
+      </label><br>
+      <select name="direccion_id" id="direccion_usuario" required>
+        <option value="">Selecciona Dirección</option>
+        <option value="1">Jurídica</option>
+        <option value="2">TI</option>
+        <option value="3">Patrimonial</option>
+        <option value="4">Administrativa</option>
+        <option value="5">Transparencia</option>
+        <option value="6">Archivo</option>
+      </select><br>
+      <select name="rol_id" required>
+        <option value="">Selecciona Rol</option>
+        <option value="1">Usuario</option>
+        <option value="2">Administrador</option>
+        <option value="3">Coordinador</option>
+      </select><br>
+      <button type="submit">Agregar Usuario</button>
+    </form>
+
+    <h2>Lista de usuarios</h2>
+    <table border="1" cellpadding="5" cellspacing="0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>CURP</th>
+          <th>RFC</th>
+          <th>Número Empleado</th>
+          <th>Dirección</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+          <th>Restablecer Contraseña</th>
+        </tr>
+      </thead>
+      <tbody id="usuariosTablaBody">
+        <!-- Aquí van los usuarios -->
+      </tbody>
+    </table>
+  </div>
+
+  <div id="seccionNuevoExpediente" style="display: none;">
+    <h2>Registro de Expediente</h2>
+    <form id="formExpediente" enctype="multipart/form-data">
+      <!-- campos del expediente -->
+      <input type="text" name="nombre_expediente" placeholder="Nombre del expediente" required><br>
+      <input type="text" name="numero_expediente" placeholder="Número de expediente" required><br>
+      <input type="text" name="indice_entrega" placeholder="Índice de entrega"><br>
+      <input type="text" name="codigo_clasificacion" placeholder="Código de clasificación"><br>
+      <input type="text" name="serie_subserie" placeholder="Serie y Subserie"><br>
+
+      <label>Ciclo de vida del documento:</label><br>
+      <label><input type="checkbox" name="ciclo_vida[]" value="Trámite"> Trámite</label>
+      <label><input type="checkbox" name="ciclo_vida[]" value="Concentración"> Concentración</label>
+      <label><input type="checkbox" name="ciclo_vida[]" value="Histórico"> Histórico</label><br>
+
+      <label>Dirección responsable:</label><br>
+      <select name="direccion_id" id="direccion_expediente" required>
+        <option value="">Selecciona Dirección Responsable</option>
+        <option value="1">Dirección Jurídica y de Procesos Legales</option>
+        <option value="2">Dirección de Tecnologías de la Información y Comunicación</option>
+        <option value="3">Dirección de Análisis Patrimonial Económico y Fiscal</option>
+        <option value="4">Unidad Administrativa</option>
+        <option value="5">Unidad de Transparencia</option>
+        <option value="6">Coordinación de Archivo</option>
+      </select><br>
+
+      <input type="text" name="responsable_directo" placeholder="Responsable directo"><br>
+      <label>Fecha de cierre del expediente:</label><br>
+      <input type="date" name="fecha_cierre"><br>
+      <input type="text" name="plazo_conservacion" placeholder="Plazo de conservación"><br>
+      <textarea name="resumen" placeholder="Resumen del expediente"></textarea><br>
+      <input type="number" name="numero_fojas" placeholder="Número de fojas"><br>
+      <input type="text" name="ubicacion_fisica" placeholder="Ubicación física"><br>
+
+      <label>Tipo de acceso:</label><br>
+      <select name="tipo_acceso">
+        <option value="Público">Público</option>
+        <option value="Reservado">Reservado</option>
+        <option value="Confidencial">Confidencial</option>
+      </select><br>
+
+      <label>Disposición final:</label><br>
+      <select name="disposicion_final">
+        <option value="Conservar">Conservar</option>
+        <option value="Transferir">Transferir</option>
+        <option value="Eliminar">Eliminar</option>
+      </select><br>
+
+      <label>Fecha de registro del expediente en el sistema:</label><br>
+      <input type="date" name="fecha_disposicion"><br>
+      <input type="text" name="tomo" placeholder="Tomo"><br>
+
+      <label>Subir PDF del expediente:</label><br>
+      <input type="file" name="archivo_pdf" accept="application/pdf" required><br><br>
+
+      <button type="submit">Registrar expediente</button>
+    </form>
+
+    <div id="mensajeExito" style="display: none; padding: 10px; margin: 10px 0;
+      background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+      border-radius: 5px;"></div>
+
+    <div id="mensajeExpediente" style="display:none; padding: 10px; border-radius: 5px; margin-top: 10px;"></div>
+  </div>
+
+ <!-- Modal inactividad -->
+<div id="contenedor-modal-inactividad"></div>
+
+ <!--Alertas de Teclas BB-->
+  <div id="toastAlert"></div>
+
+
+<script src="js/menu.js"></script>
+<script src="js/verificar_acceso.js"></script>
+<script src="js/verificar_rol.js"></script>
+<script src="js/encabezado.js"></script>
+<script src="js/main.js"></script>
+<script src="js/expedientes.js"></script>
+
+<script>
+  // Bloquear acceso según rol permitido (ejemplo: solo coordinadores para usuarios)
+  document.addEventListener('DOMContentLoaded', () => {
+    bloquearSiNoPermitido([3]); // Cambia los roles permitidos según página
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      // Cargar encabezado, menú y modales
+      await cargarEncabezadoYModales();
+
+      // Cargar modal de inactividad y su script
+      const res = await fetch('modal_inactividad.html');
+      const html = await res.text();
+      document.getElementById('contenedor-modal-inactividad').innerHTML = html;
+
+      await new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'js/inactividad.js';
+        script.onload = resolve;
+        document.body.appendChild(script);
+      });
+
+      // Mostrar la sección según el hash
+      const hash = window.location.hash;
+      if (hash && (hash === '#seccionUsuarios' || hash === '#seccionNuevoExpediente')) {
+        mostrarSeccion(hash.substring(1));
+      } else {
+        mostrarSeccion('seccionUsuarios');
+      }
+
+      // Activar listeners de botones del menú si existen
+      const btnUsuarios = document.getElementById('btnUsuarios');
+      const btnNuevoExpediente = document.getElementById('btnNuevoExpediente');
+
+      if (btnUsuarios) {
+        btnUsuarios.addEventListener('click', () => mostrarSeccion('seccionUsuarios'));
+      } else {
+        console.warn('No se encontró el botón btnUsuarios');
+      }
+
+      if (btnNuevoExpediente) {
+        btnNuevoExpediente.addEventListener('click', () => mostrarSeccion('seccionNuevoExpediente'));
+      } else {
+        console.warn('No se encontró el botón btnNuevoExpediente');
+      }
+    } catch (error) {
+      console.error('Error durante la inicialización del sistema:', error);
+    }
+  });
+
+  function mostrarSeccion(id) {
+    document.querySelectorAll('div[id^="seccion"]').forEach(div => {
+      div.style.display = 'none';
+    });
+
+    const seccion = document.getElementById(id);
+    if (seccion) {
+      seccion.style.display = 'block';
+    } else {
+      console.warn(`No existe la sección con id "${id}"`);
+    }
+  }
+</script>
+</body>
+</html>

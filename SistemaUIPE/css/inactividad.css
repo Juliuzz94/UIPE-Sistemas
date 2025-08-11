@@ -1,0 +1,36 @@
+/* Estilos institucionales para modal de inactividad */
+.modal-inactividad {
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-inactividad-contenido {
+  background-color: #f8f3e9; /* Beige institucional */
+  padding: 20px 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  border: 1.5px solid #7e5a5a; /* Gris púrpura institucional */
+}
+
+.modal-inactividad-contenido button {
+  background-color: #8a1538; /* Rojo vino institucional */
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.modal-inactividad-contenido button:hover {
+  background-color: #5c0e25;
+}

@@ -1,0 +1,137 @@
+.modal-perfil {
+  display: none; /* oculto por defecto */
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-perfil-contenido {
+  background: #fdf6e3; /* caqui claro */
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  position: relative;
+}
+
+.modal-perfil-contenido h3 {
+  margin: 0 0 20px 0;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #6b8e23; /* verde oliva */
+  text-align: center;
+  letter-spacing: 1.2px;
+}
+
+#mensajePerfil {
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  text-align: center;
+  display: none;
+}
+
+.form-perfil label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: #6b8e23; /* verde oliva */
+}
+
+.form-perfil input[type="text"],
+.form-perfil input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.8px solid #bbb;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+}
+
+.form-perfil input[type="text"]:focus,
+.form-perfil input[type="password"]:focus {
+  border-color: #556b2f; /* verde oliva oscuro */
+  outline: none;
+}
+
+hr {
+  border: none;
+  border-top: 1.5px solid #ddd;
+  margin: 25px 0;
+}
+
+.form-perfil p strong {
+  color: #6b8e23; /* verde oliva */
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.botones {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.botones button {
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  min-width: 130px;
+  user-select: none;
+}
+
+.btn-guardar {
+  background-color: #6b8e23; /* verde oliva */
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(107, 142, 35, 0.5);
+}
+
+.btn-guardar:hover {
+  background-color: #556b2f; /* verde oliva oscuro */
+  box-shadow: 0 8px 20px rgba(85, 107, 47, 0.6);
+}
+
+.btn-cancelar {
+  background-color: #8b6f47; /* marrón suave */
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(139, 111, 71, 0.6);
+}
+
+.btn-cancelar:hover {
+  background-color: #6b5432;
+  box-shadow: 0 6px 16px rgba(107, 84, 50, 0.7);
+}
+
+@media (max-width: 480px) {
+  .modal-perfil-contenido {
+    padding: 20px 15px;
+    max-width: 90%;
+  }
+
+  .botones {
+    flex-direction: column;
+  }
+
+  .botones button {
+    min-width: 100%;
+  }
+}

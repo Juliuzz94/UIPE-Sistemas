@@ -1,0 +1,216 @@
+/* Estilo general UIPE - Paleta institucional */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdf6e3; /* Caqui claro */
+  color: #333333;
+  margin: 0;
+  padding: 20px 30px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Encabezado principal */
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #800000; /* Rojo vino */
+  border-bottom: 4px solid #800000; /* Verde oliva */
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+/* Formularios */
+form {
+  max-width: 600px;
+  margin: auto;
+  background-color: #fffaf0; /* Marfil suave */
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(107, 142, 35, 0.2);
+}
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="password"],
+form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+form button[type="submit"] {
+  background-color: #6b8e23; /* Verde oliva */
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(107, 142, 35, 0.4);
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  user-select: none;
+}
+
+form button[type="submit"]:hover {
+  background-color: #556b2f; /* Verde oliva oscuro */
+}
+
+/* Menú de botones */
+#menu {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 30px 0 40px 0;
+  flex-wrap: wrap;
+  user-select: none;
+}
+
+#menu button {
+  flex: 1 1 140px;
+  max-width: 180px;
+  padding: 14px 0;
+  background-color: #6b8e23;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(107, 142, 35, 0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#menu button:hover:not(:disabled) {
+  background-color: #556b2f;
+  box-shadow: 0 5px 15px rgba(85, 107, 47, 0.8);
+}
+
+#menu button:disabled {
+  background-color: #c5c5c5; /* Gris púrpura claro */
+  cursor: not-allowed;
+  box-shadow: none;
+  color: #eee;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+thead tr {
+  background-color: #6b8e23;
+  color: #fff;
+  text-align: left;
+}
+
+thead th {
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fdf6e3; /* Caqui claro */
+}
+
+tbody tr:hover {
+  background-color: #f5e9d7; /* Beige muy suave */
+  transition: background-color 0.3s ease;
+}
+
+tbody td {
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 10px 15px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  #menu {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #menu button {
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+}
+/* Centrar la tabla horizontalmente */
+table {
+  margin-left: auto;
+  margin-right: auto;
+  /* el resto de tus estilos para table quedan igual */
+}
+
+/* Centrar el texto en todas las celdas (thead y tbody) */
+thead th, tbody td {
+  text-align: center;
+}
+tbody td {
+  text-align: center;
+}
+
+#toastAlert {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #f44336; /* rojo alerta */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  z-index: 9999;
+  max-width: 300px;
+}
+
+#toastAlert.visible {
+  opacity: 1;
+  pointer-events: auto;
+}

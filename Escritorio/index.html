@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escritorio - UIPE</title>
+  <link rel="stylesheet" href="css/escritorio.css" />
+  <script defer src="js/escritorio.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/proteger_inspeccion.js"></script>
+</head>
+<body>
+  <!-- Fondo de partículas -->
+  <div id="particles-js"></div>
+
+  <header>Escritorio UIPE - Acceso a Sistemas</header>
+  <div id="welcomeMessage"></div>
+
+  <div class="container">
+    <nav class="sidebar" id="sidebar">
+      <header>Sistemas</header>
+      <ul>
+        <li class="active" data-sistema="sia"><i data-lucide="folder"></i>SIA</li>
+        <li data-sistema="oficios"><i data-lucide="file-text"></i>OFICIOS</li>
+        <li data-sistema="vacaciones"><i data-lucide="sun"></i>VACACIONES</li>
+        <li data-sistema="analisis"><i data-lucide="bar-chart-2"></i>ANÁLISIS</li>
+        <li data-sistema="reportes"><i data-lucide="pie-chart"></i>REPORTES</li>
+        <li data-sistema="transparencia"><i data-lucide="search"></i>TRANSPARENCIA</li>
+        <li data-sistema="administrativo"><i data-lucide="building"></i>ADMINISTRATIVO</li>
+        <li data-sistema="poa"><i data-lucide="calendar"></i>POA</li>
+        <li data-sistema="fast2025"><i data-lucide="rocket"></i>FAST 2025</li>
+        <li data-sistema="configuracion"><i data-lucide="settings"></i>CONFIGURACIÓN</li>
+        <li data-sistema="ayuda"><i data-lucide="help-circle"></i>AYUDA</li>
+      </ul>
+      <button id="btnToggleSidebar">&#9776;</button>
+    </nav>
+
+    <main class="content" id="mainContent">
+      <div class="cards-grid">
+        <div class="card" data-sistema="sia"><i data-lucide="folder"></i>SIA</div>
+        <div class="card" data-sistema="oficios"><i data-lucide="file-text"></i>OFICIOS</div>
+        <div class="card" data-sistema="vacaciones"><i data-lucide="sun"></i>VACACIONES</div>
+        <div class="card" data-sistema="analisis"><i data-lucide="bar-chart-2"></i>ANÁLISIS</div>
+        <div class="card" data-sistema="reportes"><i data-lucide="pie-chart"></i>REPORTES</div>
+        <div class="card" data-sistema="transparencia"><i data-lucide="search"></i>TRANSPARENCIA</div>
+        <div class="card" data-sistema="administrativo"><i data-lucide="building"></i>ADMINISTRATIVO</div>
+        <div class="card" data-sistema="poa"><i data-lucide="calendar"></i>POA</div>
+        <div class="card" data-sistema="fast2025"><i data-lucide="rocket"></i>FAST 2025</div>
+        <div class="card" data-sistema="configuracion"><i data-lucide="settings"></i>CONFIGURACIÓN</div>
+        <div class="card" data-sistema="ayuda"><i data-lucide="help-circle"></i>AYUDA</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader" style="display:none;">
+    <img src="img/Logotipo Nayarit_Lealtad_.png" alt="Logotipo Nayarit" />
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <!-- Modal acceso denegado -->
+  <div id="modalPermiso" class="modal">
+    <div class="modal-content">
+      <h2>🚫 Acceso denegado</h2>
+      <p>No tienes permisos para acceder a esta sección.</p>
+      <button id="cerrarModal" class="btnModal">Cerrar</button>
+    </div>
+  </div>
+  <!--Alertas de Teclas-->
+   <div id="toastAlert"></div>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</body>
+</html>

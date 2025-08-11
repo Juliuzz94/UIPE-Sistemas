@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Centro de Sistemas UIPE</title>
+  <link rel="stylesheet" href="./css/login.css" />
+  <script defer src="./js/login.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="js/proteger_inspeccion.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="logo-container">
+    <img src="img/Logotipo Nayarit_Lealtad_.png" alt="Logotipo Nayarit" />
+  </div>
+
+  <div id="particles-js"></div>
+
+  <div class="login-wrapper">
+    <div class="system-title" id="titleContainer">
+      <span id="animatedTitle">Centro de Sistemas UIPE</span>
+    </div>
+
+    <div class="login-container">
+      <h2>Acceder</h2>
+      <form id="formLogin">
+        <div class="input-group">
+          <input type="text" name="num_empleado" placeholder="Número de empleado" required />
+        </div>
+        <div class="input-group">
+          <input type="password" name="password" placeholder="Contraseña" required />
+        </div>
+        <button type="submit">Iniciar sesión</button>
+      </form>
+      <p id="mensaje"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  
+  <!--Alertas de Teclas BB-->
+  <div id="toastAlert"></div>
+
+
+  <script>
+    particlesJS.load('particles-js', './js/particles-config.json');
+
+    // Animación tipo máquina de escribir para "Centro de Sistemas UIPE"
+    document.addEventListener("DOMContentLoaded", () => {
+      const title = document.getElementById("animatedTitle");
+      const fullText = "Centro de Sistemas UIPE";
+      let i = 0;
+
+      title.textContent = ""; // limpia texto inicial
+
+      const typing = setInterval(() => {
+        if (i < fullText.length) {
+          title.textContent += fullText.charAt(i);
+          i++;
+        } else {
+          clearInterval(typing);
+        }
+      }, 80);
+    });
+  </script>
+</body>
+</html>

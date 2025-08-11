@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configuración - UIPE</title>
+  <link rel="stylesheet" href="css/configuracion.css" />
+</head>
+<body>
+  <div class="config-container">
+    <!-- Menú lateral -->
+    <aside class="menu-lateral">
+      <h2>Configuración</h2>
+      <ul>
+        <li class="active" data-seccion="usuarios">👤 Usuarios</li>
+        <li data-seccion="sistemas">⚙️ Sistemas</li>
+        <li data-seccion="historial">📜 Historial</li>
+      </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido">
+      <!-- Sección Usuarios -->
+      <section id="seccion-usuarios">
+        <h2>Asignación de sistemas a usuarios</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Dirección</th>
+              <th>Rol</th>
+              <th>Sistemas Asignados</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaUsuarios"></tbody>
+        </table>
+      </section>
+
+      <!-- Sección Sistemas -->
+<section id="seccion-sistemas" style="display:none;">
+  <h2>Gestión de sistemas</h2>
+  <form id="formSistema">
+  <input type="text" name="nombre" placeholder="Nombre del sistema" required>
+
+  <label>Selecciona un icono:</label>
+  <div id="iconosSelector" style="display:flex; gap:10px; flex-wrap: wrap; max-width: 400px; margin-bottom: 10px;">
+    <span class="icono-opcion" data-icono="🗂️">🗂️</span>
+    <span class="icono-opcion" data-icono="📄">📄</span>
+    <span class="icono-opcion" data-icono="🌴">🌴</span>
+    <span class="icono-opcion" data-icono="📊">📊</span>
+    <span class="icono-opcion" data-icono="📈">📈</span>
+    <span class="icono-opcion" data-icono="🔍">🔍</span>
+    <span class="icono-opcion" data-icono="🏛️">🏛️</span>
+    <span class="icono-opcion" data-icono="📅">📅</span>
+    <span class="icono-opcion" data-icono="🚀">🚀</span>
+    <span class="icono-opcion" data-icono="⚙️">⚙️</span>
+    <span class="icono-opcion" data-icono="❓">❓</span>
+    <span class="icono-opcion" data-icono="💼">💼</span>
+    <span class="icono-opcion" data-icono="🖥️">🖥️</span>
+    <span class="icono-opcion" data-icono="📚">📚</span>
+    <span class="icono-opcion" data-icono="📝">📝</span>
+    <span class="icono-opcion" data-icono="🔒">🔒</span>
+    <span class="icono-opcion" data-icono="📌">📌</span>
+    <span class="icono-opcion" data-icono="📎">📎</span>
+    <span class="icono-opcion" data-icono="📅">📅</span>
+    <span class="icono-opcion" data-icono="🗃️">🗃️</span>
+    <span class="icono-opcion" data-icono="🧩">🧩</span>
+    <span class="icono-opcion" data-icono="🎯">🎯</span>
+    <span class="icono-opcion" data-icono="📣">📣</span>
+    <span class="icono-opcion" data-icono="🛠️">🛠️</span>
+    <span class="icono-opcion" data-icono="🔧">🔧</span>
+    <span class="icono-opcion" data-icono="📦">📦</span>
+    <span class="icono-opcion" data-icono="💡">💡</span>
+    <span class="icono-opcion" data-icono="🗓️">🗓️</span>
+    <span class="icono-opcion" data-icono="📊">📊</span>
+  </div>
+
+  <input type="hidden" name="icono" id="iconoSeleccionado" required>
+
+  <label>Ruta (autogenerada):</label>
+  <input type="text" name="ruta" id="rutaSistema" readonly placeholder="Se genera automáticamente" />
+
+  <button type="submit">Agregar Sistema</button>
+</form>
+
+  <h3>Sistemas existentes</h3>
+  <table class="tabla-sistemas">
+    <thead>
+      <tr>
+        <th>Ícono</th>
+        <th>Nombre</th>
+        <th>Ruta</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaSistemas"></tbody>
+  </table>
+</section>
+
+
+      <!-- Sección Historial -->
+      <section id="seccion-historial" style="display:none;">
+        <h2>Historial de accesos a sistemas</h2>
+        <div class="filtros">
+          <label for="filtroUsuario">Usuario:</label>
+          <select id="filtroUsuario"></select>
+          <label for="filtroFecha">Fecha:</label>
+          <input type="date" id="filtroFecha" />
+          <button id="btnFiltrarHistorial">Filtrar</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Sistema</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="tablaHistorial"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+<script>
+  const iconos = document.querySelectorAll(".icono-opcion");
+  const inputIcono = document.getElementById("iconoSeleccionado");
+  const inputRuta = document.getElementById("rutaSistema");
+  const inputNombre = document.querySelector("input[name='nombre']");
+
+  iconos.forEach(icono => {
+    icono.style.cursor = "pointer";
+    icono.style.fontSize = "24px";
+    icono.style.padding = "5px";
+    icono.style.borderRadius = "5px";
+
+    icono.addEventListener("click", () => {
+      // Limpiar selección previa
+      iconos.forEach(i => i.style.border = "none");
+
+      // Seleccionar el clickeado
+      icono.style.border = "2px solid #3498db";
+
+      // Poner valor en hidden
+      inputIcono.value = icono.dataset.icono;
+    });
+  });
+
+  inputNombre.addEventListener("input", () => {
+    // Generar ruta a partir del nombre, ejemplo:
+    const nombre = inputNombre.value.trim().toLowerCase().replace(/\s+/g, "_");
+    inputRuta.value = `htdocs/${nombre}/`;
+  });
+</script>
+  <script src="js/configuracion.js"></script>
+</body>
+</html>
